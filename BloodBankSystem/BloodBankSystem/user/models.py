@@ -12,6 +12,7 @@ class BloodRequest(models.Model):
         ('Completed', 'Completed'),
     )
     
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True, related_name='blood_requests')
     requester_name = models.CharField(max_length=100)
     requester_email = models.EmailField()
     requester_phone = models.CharField(max_length=15)

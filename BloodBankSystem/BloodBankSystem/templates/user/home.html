@@ -3,252 +3,243 @@
 
 {% block title %}Home | {{ block.super }}{% endblock %}
 
-{% block content %}
+{% block extra_css %}
+<style>
+    .hero-section {
+        background: linear-gradient(rgba(220, 53, 69, 0.8), rgba(220, 53, 69, 0.8)), url('{% static "img/hero-banner.jpg" %}');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 100px 0;
+        margin-top: -24px;
+        margin-bottom: 50px;
+    }
+    .stat-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        color: #dc3545;
+    }
+    .feature-card {
+        padding: 30px;
+        text-align: center;
+        height: 100%;
+    }
+    .blood-type-card {
+        border-left: 5px solid #dc3545;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
 <!-- Hero Section -->
-<div class="jumbotron bg-danger text-white rounded p-5 mb-4">
-    <div class="container text-center">
-        <h1 class="display-4"><i class="fas fa-heartbeat me-2"></i>Blood Bank System</h1>
-        <p class="lead">Donate blood, save lives. Be a hero in someone's life.</p>
-        <hr class="my-4 bg-light">
-        <p>Every drop counts. Register as a donor today and help save lives.</p>
-        <a class="btn btn-light btn-lg me-2" href="{% url 'donor_register' %}" role="button">Register as Donor</a>
-        <a class="btn btn-outline-light btn-lg" href="{% url 'request_blood' %}" role="button">Request Blood</a>
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-4">Give Blood, Save Lives</h1>
+        <p class="lead mb-5 fs-4">Your donation can make a difference in someone's life today. Every drop counts.</p>
+        <div class="d-grid gap-3 d-md-flex justify-content-md-center">
+            <a href="{% url 'donor_register' %}" class="btn btn-light btn-lg px-5 py-3 fw-bold shadow-sm">
+                <i class="fas fa-user-plus me-2"></i>Become a Donor
+            </a>
+            <a href="{% url 'request_blood' %}" class="btn btn-outline-light btn-lg px-5 py-3 fw-bold">
+                <i class="fas fa-tint me-2"></i>Request Blood
+            </a>
+        </div>
     </div>
 </div>
 
-<!-- Quick Access Section -->
-<div class="row mb-4">
-    <div class="col-12">
-        <div class="card shadow">
-            <div class="card-header bg-primary text-white">
-                <h4 class="mb-0">Quick Access</h4>
+<div class="container">
+    <!-- Stats Section -->
+    <div class="row text-center mb-5">
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm border-0 py-4">
+                <div class="card-body">
+                    <i class="fas fa-users stat-icon"></i>
+                    <h2 class="fw-bold">{{ total_donors }}</h2>
+                    <p class="text-muted text-uppercase fw-semibold mb-0">Registered Donors</p>
+                </div>
             </div>
-            <div class="card-body">
-                <div class="row text-center">
-                    <div class="col-md-3 mb-3">
-                        <a href="{% url 'admin_login' %}" class="btn btn-outline-primary btn-lg w-100">
-                            <i class="fas fa-user-shield me-2"></i>Admin Login
-                        </a>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm border-0 py-4">
+                <div class="card-body">
+                    <i class="fas fa-tint stat-icon"></i>
+                    <h2 class="fw-bold">{{ total_blood_units }}</h2>
+                    <p class="text-muted text-uppercase fw-semibold mb-0">Units Available</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm border-0 py-4">
+                <div class="card-body">
+                    <i class="fas fa-ambulance stat-icon"></i>
+                    <h2 class="fw-bold">{{ total_requests }}</h2>
+                    <p class="text-muted text-uppercase fw-semibold mb-0">Blood Requests</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm border-0 py-4">
+                <div class="card-body">
+                    <i class="fas fa-heartbeat stat-icon"></i>
+                    <h2 class="fw-bold">{{ lives_saved }}</h2>
+                    <p class="text-muted text-uppercase fw-semibold mb-0">Lives Saved</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mb-5 g-4">
+        <div class="col-12 text-center mb-2">
+            <h2 class="fw-bold">Why Choose Our System?</h2>
+            <div class="bg-danger mx-auto" style="width: 80px; height: 4px; border-radius: 2px;"></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 70px; height: 70px;">
+                        <i class="fas fa-search fa-2x"></i>
                     </div>
-                    <div class="col-md-3 mb-3">
-                        <a href="{% url 'login' %}" class="btn btn-outline-success btn-lg w-100">
-                            <i class="fas fa-user me-2"></i>User Login
-                        </a>
+                    <h4 class="fw-bold mb-3">Quick Search</h4>
+                    <p class="text-muted">Find blood donors in your area instantly by blood group and location.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 70px; height: 70px;">
+                        <i class="fas fa-bell fa-2x"></i>
                     </div>
-                    <div class="col-md-3 mb-3">
-                        <a href="{% url 'donor_register' %}" class="btn btn-outline-danger btn-lg w-100">
-                            <i class="fas fa-user-plus me-2"></i>Donor Register
-                        </a>
+                    <h4 class="fw-bold mb-3">Instant Alerts</h4>
+                    <p class="text-muted">Receive real-time notifications for urgent blood requests in your vicinity.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 70px; height: 70px;">
+                        <i class="fas fa-shield-alt fa-2x"></i>
                     </div>
-                    <div class="col-md-3 mb-3">
-                        <a href="{% url 'request_blood' %}" class="btn btn-outline-warning btn-lg w-100">
-                            <i class="fas fa-tint me-2"></i>Request Blood
+                    <h4 class="fw-bold mb-3">Secure & Verified</h4>
+                    <p class="text-muted">A trusted platform connecting verified donors with those in genuine need.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blood Compatibility Section -->
+    <div class="row mb-5">
+        <div class="col-md-12 mb-4 text-center">
+            <h2 class="fw-bold">Blood Groups & Compatibility</h2>
+            <div class="bg-danger mx-auto" style="width: 80px; height: 4px; border-radius: 2px;"></div>
+        </div>
+        <div class="col-lg-7 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-0 overflow-hidden" style="border-radius: 15px;">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="bg-danger text-white">
+                                <tr>
+                                    <th class="py-3 ps-4">Blood Group</th>
+                                    <th class="py-3">Can Donate To</th>
+                                    <th class="py-3">Can Receive From</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="ps-4"><strong>A+</strong></td>
+                                    <td>A+, AB+</td>
+                                    <td>A+, A-, O+, O-</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-4"><strong>A-</strong></td>
+                                    <td>A+, A-, AB+, AB-</td>
+                                    <td>A-, O-</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-4"><strong>B+</strong></td>
+                                    <td>B+, AB+</td>
+                                    <td>B+, B-, O+, O-</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-4"><strong>B-</strong></td>
+                                    <td>B+, B-, AB+, AB-</td>
+                                    <td>B-, O-</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-4"><strong>AB+</strong></td>
+                                    <td>AB+ only</td>
+                                    <td>All blood types</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-4"><strong>AB-</strong></td>
+                                    <td>AB+, AB-</td>
+                                    <td>A-, B-, AB-, O-</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-4"><strong>O+</strong></td>
+                                    <td>A+, B+, AB+, O+</td>
+                                    <td>O+, O-</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-4"><strong>O-</strong></td>
+                                    <td>All blood types</td>
+                                    <td>O- only</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 h-100 bg-light">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-4 text-danger">Donation Facts</h4>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-quote-left text-danger me-3 mt-1"></i>
+                        <p class="mb-0">One donation can save up to <strong>three lives</strong>.</p>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-quote-left text-danger me-3 mt-1"></i>
+                        <p class="mb-0">Blood cannot be manufactured – it can only come from generous donors.</p>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-quote-left text-danger me-3 mt-1"></i>
+                        <p class="mb-0">Type <strong>O negative</strong> is the universal blood type.</p>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <i class="fas fa-quote-left text-danger me-3 mt-1"></i>
+                        <p class="mb-0">The average adult has about 10 pints of blood in their body.</p>
+                    </div>
+                    <div class="d-grid">
+                        <a href="{% url 'donor_register' %}" class="btn btn-danger btn-lg fw-bold py-3 shadow-sm">
+                            Become a Hero Today
                         </a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- New Features Section -->
-<div class="row mb-4">
-    <div class="col-12">
-        <div class="card shadow">
-            <div class="card-header bg-success text-white">
-                <h4 class="mb-0">New Features</h4>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-4 mb-3">
-                        <div class="card h-100 border-primary">
-                            <div class="card-header bg-primary text-white">
-                                <h5 class="mb-0"><i class="fas fa-bell me-2"></i>Real-time Notifications</h5>
-                            </div>
-                            <div class="card-body">
-                                <p>Get instant notifications for:</p>
-                                <ul>
-                                    <li>New blood requests</li>
-                                    <li>Donor availability updates</li>
-                                    <li>Request fulfillment status</li>
-                                </ul>
-                                <p class="text-muted small">Login to access your notifications</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <div class="card h-100 border-success">
-                            <div class="card-header bg-success text-white">
-                                <h5 class="mb-0"><i class="fas fa-user-shield me-2"></i>Admin Dashboard</h5>
-                            </div>
-                            <div class="card-body">
-                                <p>Enhanced admin features:</p>
-                                <ul>
-                                    <li>Manage blood requests</li>
-                                    <li>Monitor donor availability</li>
-                                    <li>Generate reports</li>
-                                    <li>Respond to contact queries</li>
-                                </ul>
-                                <a href="{% url 'admin_login' %}" class="btn btn-sm btn-success">Admin Login</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <div class="card h-100 border-danger">
-                            <div class="card-header bg-danger text-white">
-                                <h5 class="mb-0"><i class="fas fa-toggle-on me-2"></i>Donor Availability</h5>
-                            </div>
-                            <div class="card-body">
-                                <p>Donors can now:</p>
-                                <ul>
-                                    <li>Toggle availability status</li>
-                                    <li>Receive matching blood requests</li>
-                                    <li>Get notified of urgent needs</li>
-                                    <li>Track donation history</li>
-                                </ul>
-                                <a href="{% url 'donor_register' %}" class="btn btn-sm btn-danger">Register as Donor</a>
-                            </div>
-                        </div>
+    <!-- CTA Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark text-white border-0 shadow overflow-hidden" style="border-radius: 20px;">
+                <div class="card-body p-5 text-center">
+                    <h2 class="display-5 fw-bold mb-3">Ready to Make a Difference?</h2>
+                    <p class="lead mb-5">Join our community of donors or find the blood you need right now.</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        {% if not user.is_authenticated %}
+                            <a href="{% url 'login' %}" class="btn btn-danger btn-lg px-5 py-3 fw-bold">Login</a>
+                            <a href="{% url 'donor_register' %}" class="btn btn-outline-light btn-lg px-5 py-3 fw-bold">Register</a>
+                        {% else %}
+                            <a href="{% url 'donor_dashboard' %}" class="btn btn-danger btn-lg px-5 py-3 fw-bold">My Dashboard</a>
+                        {% endif %}
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Features Section -->
-<div class="row mb-4">
-    <div class="col-md-4 mb-3">
-        <div class="card h-100 shadow">
-            <div class="card-body text-center">
-                <i class="fas fa-user-plus text-danger fa-3x mb-3"></i>
-                <h5 class="card-title">Become a Donor</h5>
-                <p class="card-text">Register as a blood donor and help save lives in your community.</p>
-                <a href="{% url 'donor_register' %}" class="btn btn-outline-danger">Register Now</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4 mb-3">
-        <div class="card h-100 shadow">
-            <div class="card-body text-center">
-                <i class="fas fa-search text-danger fa-3x mb-3"></i>
-                <h5 class="card-title">Find a Donor</h5>
-                <p class="card-text">Search for blood donors in your area based on blood group.</p>
-                <a href="{% url 'search_donor' %}" class="btn btn-outline-danger">Search Donors</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4 mb-3">
-        <div class="card h-100 shadow">
-            <div class="card-body text-center">
-                <i class="fas fa-tint text-danger fa-3x mb-3"></i>
-                <h5 class="card-title">Request Blood</h5>
-                <p class="card-text">Need blood? Submit a request and we'll help find donors for you.</p>
-                <a href="{% url 'request_blood' %}" class="btn btn-outline-danger">Request Now</a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Blood Types Information -->
-<div class="card shadow mb-4">
-    <div class="card-header bg-danger text-white">
-        <h4 class="mb-0">Blood Groups and Compatibility</h4>
-    </div>
-    <div class="card-body">
-        <div class="row">
-            <div class="col-md-6">
-                <table class="table table-bordered">
-                    <thead class="table-danger">
-                        <tr>
-                            <th>Blood Type</th>
-                            <th>Can Give To</th>
-                            <th>Can Receive From</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="text-center"><strong>A+</strong></td>
-                            <td>A+, AB+</td>
-                            <td>A+, A-, O+, O-</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center"><strong>A-</strong></td>
-                            <td>A+, A-, AB+, AB-</td>
-                            <td>A-, O-</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center"><strong>B+</strong></td>
-                            <td>B+, AB+</td>
-                            <td>B+, B-, O+, O-</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center"><strong>B-</strong></td>
-                            <td>B+, B-, AB+, AB-</td>
-                            <td>B-, O-</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="col-md-6">
-                <table class="table table-bordered">
-                    <thead class="table-danger">
-                        <tr>
-                            <th>Blood Type</th>
-                            <th>Can Give To</th>
-                            <th>Can Receive From</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="text-center"><strong>AB+</strong></td>
-                            <td>AB+ only</td>
-                            <td>All Blood Types</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center"><strong>AB-</strong></td>
-                            <td>AB+, AB-</td>
-                            <td>A-, B-, AB-, O-</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center"><strong>O+</strong></td>
-                            <td>All Positive Types</td>
-                            <td>O+, O-</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center"><strong>O-</strong></td>
-                            <td>All Blood Types</td>
-                            <td>O- only</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Benefits Section -->
-<div class="card shadow">
-    <div class="card-header bg-danger text-white">
-        <h4 class="mb-0">Benefits of Blood Donation</h4>
-    </div>
-    <div class="card-body">
-        <div class="row">
-            <div class="col-md-6">
-                <ul class="list-group list-group-flush">
-                    <li class="list-group-item"><i class="fas fa-check-circle text-danger me-2"></i> Reduces risk of heart diseases</li>
-                    <li class="list-group-item"><i class="fas fa-check-circle text-danger me-2"></i> Burns calories</li>
-                    <li class="list-group-item"><i class="fas fa-check-circle text-danger me-2"></i> Reduces risk of cancer</li>
-                    <li class="list-group-item"><i class="fas fa-check-circle text-danger me-2"></i> Improves emotional well-being</li>
-                </ul>
-            </div>
-            <div class="col-md-6">
-                <ul class="list-group list-group-flush">
-                    <li class="list-group-item"><i class="fas fa-check-circle text-danger me-2"></i> Free health checkup</li>
-                    <li class="list-group-item"><i class="fas fa-check-circle text-danger me-2"></i> Reduces iron overload</li>
-                    <li class="list-group-item"><i class="fas fa-check-circle text-danger me-2"></i> Helps in blood flow improvement</li>
-                    <li class="list-group-item"><i class="fas fa-check-circle text-danger me-2"></i> Saves lives!</li>
-                </ul>
             </div>
         </div>
     </div>
