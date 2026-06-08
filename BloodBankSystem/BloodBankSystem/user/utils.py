@@ -61,6 +61,9 @@ def notify_request_fulfilled(blood_request):
     """
     Notify the requester that their blood request has been fulfilled
     """
+    if not blood_request.user:
+        return None
+
     message = f"Your blood request for {blood_request.units_required} units of {blood_request.blood_group} has been fulfilled"
     create_notification(
         user=blood_request.user,
@@ -89,6 +92,9 @@ def notify_requester_donor_available(blood_request, donor_profile):
     """
     Notify the requester that a matching donor is available
     """
+    if not blood_request.user:
+        return None
+
     message = f"A matching donor for blood group {blood_request.blood_group} is now available for your request"
     create_notification(
         user=blood_request.user,

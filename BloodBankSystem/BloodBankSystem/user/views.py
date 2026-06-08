@@ -4,6 +4,7 @@ from django.utils import timezone
 from django.db.models import Q
 from django.contrib.auth.decorators import login_required
 from donor.models import DonorProfile
+from bbadmin.models import BloodGroup
 from bbadmin.models import ContactQuery
 from user.models import BloodRequest, Notification
 from user.forms import BloodRequestForm, DonorSearchForm
@@ -15,8 +16,17 @@ from user.utils import (
 )
 
 def home(request):
+    total_donors = DonorProfile.objects.count()
+    total_blood_units = sum(bg.total_units for bg in BloodGroup.objects.all())
+    total_requests = BloodRequest.objects.count()
+    lives_saved = BloodRequest.objects.filter(status='Completed').count()
+
     context = {
-        'title': 'Home'
+        'title': 'Home',
+        'total_donors': total_donors,
+        'total_blood_units': total_blood_units,
+        'total_requests': total_requests,
+        'lives_saved': lives_saved
     }
     return render(request, 'user/home.html', context)
 
@@ -96,6 +106,8 @@ def request_blood(request):
         form = BloodRequestForm(request.POST)
         if form.is_valid():
             blood_request = form.save(commit=False)
+            if request.user.is_authenticated:
+                blood_request.user = request.user
             blood_request.save()
             
             # Send real-time notifications

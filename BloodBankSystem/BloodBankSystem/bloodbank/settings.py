@@ -37,10 +37,10 @@ SECRET_KEY = "django-insecure-^9=2s#9+#&i(_m!bdnmsg5etd2vl&w*ao36k#se1a7ajx^(=b+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['*']
 
 # CSRF settings
-CSRF_TRUSTED_ORIGINS = ['http://127.0.0.1:8000', 'http://localhost:8000', 'http://127.0.0.1:52832', 'http://127.0.0.1:63232', 'http://127.0.0.1:59731']
+CSRF_TRUSTED_ORIGINS = ['http://127.0.0.1:8000', 'http://localhost:8000', 'http://127.0.0.1:52832', 'http://127.0.0.1:63232', 'http://127.0.0.1:59731', 'https://*.googlevideo.com', 'https://*.googleusercontent.com']
 
 # Application definition
 
